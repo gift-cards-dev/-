@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مفاجأة ليك ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #2b0910, #4a121e, #1f060b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #f5ebe0;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(58, 15, 25, 0.95);
+      border: 1px solid rgba(227, 210, 184, 0.45);
+      border-radius: 22px;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(227, 210, 184, 0.12);
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      background: rgba(227, 210, 184, 0.14);
+      color: #eadcc8;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      border: 1px solid rgba(227, 210, 184, 0.35);
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: #f3e5d0;
+      margin-bottom: 8px;
+    }
+
+    p.subtitle {
+      font-size: 0.92rem;
+      color: #dfd0be;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    /* مرحلة السؤال السري */
+    .lock-section input {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 210, 184, 0.45);
+      background: #2b0b12;
+      color: #f8f1e7;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      transition: 0.3s;
+    }
+
+    .lock-section input::placeholder {
+      color: #bba590;
+    }
+
+    .lock-section input:focus {
+      border-color: #f3e5d0;
+      box-shadow: 0 0 10px rgba(243, 229, 208, 0.25);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #d6be9c, #f3e5d0, #d6be9c);
+      color: #3a0f19;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .error-msg {
+      color: #ffb3ba;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    /* مرحلة كارت اخدش */
+    .scratch-section {
+      display: none;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      max-height: 440px;
+      margin: 14px auto;
+      border-radius: 16px;
+      overflow-y: auto;
+      border: 2px solid rgba(227, 210, 184, 0.6);
+      background: #330d16;
+      user-select: none;
+    }
+
+    .secret-content {
+      width: 100%;
+      min-height: 360px;
+      padding: 18px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: radial-gradient(circle, #541624, #2b0910);
+      gap: 10px;
+    }
+
+    .secret-content h2 {
+      color: #f3e5d0;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .secret-content p {
+      color: #f5ebe0;
+      font-size: 0.84rem;
+      line-height: 1.65;
+      word-break: break-word;
+    }
+
+    .secret-content .heart {
+      font-size: 1.6rem;
+      margin-top: 4px;
+      animation: pulse 1.4s infinite;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: #d6c3af;
+      margin-top: 8px;
+    }
+
+    .reveal-btn {
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid rgba(227, 210, 184, 0.55);
+      color: #f3e5d0;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- المرحلة الأولى: القفل / السؤال السري -->
+    <div class="lock-section" id="lockSection">
+      <div class="badge">🔒 رسالة مشفّرة</div>
+      <h1>عندي ليك مفاجأة</h1>
+      <p class="subtitle">
+        قبل ما تشوف الرسالة، جاوب على السؤال السري ده:<br>
+        <strong>"إيه الشهر اللي اتعرفنا فيه؟"</strong>
+      </p>
+      <input type="text" id="answerInput" placeholder="اكتب الإجابة هنا...">
+      <button class="btn" onclick="checkAnswer()">افتح المفاجأة ✨</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+
+    <!-- المرحلة الثانية: كارت اخدش -->
+    <div class="scratch-section" id="scratchSection">
+      <div class="badge">🎉 إجابة صح!</div>
+      <h1>اخدش الكارت</h1>
+      <p class="subtitle">امسح الطبقة البيج بصابعك أو الماوس عشان تشوف الرسالة ✨</p>
+
+      <div class="scratch-wrapper" id="scratchWrapper">
+        <!-- المحتوى السري اللي هيظهر بعد المسح -->
+        <div class="secret-content">
+          <h2>وجودك أمان وطمأنينة ❤️</h2>
+          <p>
+            وجودك في حياتي بيفرق في تفاصيل صغيرة ماحدش غيرك بياخد باله منها.. شكراً إنك دايماً قلب طيب بيطبطب ويهون أي تعب.
+          </p>
+          <p>
+            وسط كل الدوشة اللي حواليا، إنت أكتر مكان بحس فيه إني في أمان وراحتي النفسية بتكمل بمجرد وجودك.
+          </p>
+          <p>
+            أحلى حاجة فيك إنك بتفهمني من غير ما أشرح كتير، ووجودك لوحده بيطمني حتى في أكتر الأيام لخبطة.
+          </p>
+          <p>
+            شكراً إنك دايماً بتعرف ترجعلي ضحكتي حتى لما أكون مش طايق نفسي، وبتعرف تلم اللي اتبعثر جوايا بهدوء.
+          </p>
+          <div class="heart">❤️✨</div>
+        </div>
+
+        <!-- طبقة الخدش -->
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <p class="hint" id="progressText">نسبة الكشف: 0%</p>
+      <button class="reveal-btn" onclick="revealAll()">اكشف الرسالة كلها</button>
+    </div>
+  </div>
+
+  <script>
+    // ====== عدّلي الإجابة السرية هنا ======
+    const SECRET_ANSWERS = ["اكتوبر", "أكتوبر", "10", "october"];
+
+    function checkAnswer() {
+      const input = document.getElementById("answerInput").value.trim().toLowerCase();
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (SECRET_ANSWERS.includes(input)) {
+        document.getElementById("lockSection").style.display = "none";
+        document.getElementById("scratchSection").style.display = "block";
+        initScratchCard();
+      } else {
+        errorMsg.textContent = "لأ مش ده.. جرب تاني يا بطل 😉";
+      }
+    }
+
+    // السماح بالضغط على Enter
+    document.getElementById("answerInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") checkAnswer();
+    });
+
+    // ====== كود كارت الخدش (Scratch Card) ======
+    let canvas, ctx, isDrawing = false, revealed = false;
+
+    function initScratchCard() {
+      canvas = document.getElementById("scratchCanvas");
+      const wrapper = document.getElementById("scratchWrapper");
+      ctx = canvas.getContext("2d");
+
+      canvas.width = wrapper.clientWidth;
+      canvas.height = wrapper.clientHeight;
+
+      // رسم الطبقة البيج
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#cdb292");
+      grad.addColorStop(0.5, "#f3e5d0");
+      grad.addColorStop(1, "#bfa17e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // كتابة نص فوق الطبقة البيج
+      ctx.fillStyle = "#3a0f19";
+      ctx.font = "bold 20px Cairo";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("اخدش هنا ✨", canvas.width / 2, canvas.height / 2);
+
+      // أحداث الماوس واللمس
+      canvas.addEventListener("mousedown", startScratch);
+      canvas.addEventListener("mousemove", scratch);
+      window.addEventListener("mouseup", endScratch);
+
+      canvas.addEventListener("touchstart", startScratch, { passive: false });
+      canvas.addEventListener("touchmove", scratch, { passive: false });
+      window.addEventListener("touchend", endScratch);
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startScratch(e) {
+      if (revealed) return;
+      e.preventDefault();
+      isDrawing = true;
+      scratch(e);
+    }
+
+    function endScratch() {
+      isDrawing = false;
+    }
+
+    function scratch(e) {
+      if (!isDrawing || revealed) return;
+      e.preventDefault();
+
+      const pos = getPos(e);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+      ctx.fill();
+
+      checkProgress();
+    }
+
+    function checkProgress() {
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let transparentPixels = 0;
+      for (let i = 3; i < imgData.data.length; i += 4) {
+        if (imgData.data[i] === 0) transparentPixels++;
+      }
+      const totalPixels = canvas.width * canvas.height;
+      const percent = Math.round((transparentPixels / totalPixels) * 100);
+
+      document.getElementById("progressText").textContent = `نسبة الكشف: ${percent}%`;
+
+      if (percent >= 55 && !revealed) {
+        revealAll();
+      }
+    }
+
+    function revealAll() {
+      revealed = true;
+      canvas.style.transition = "opacity 0.6s ease";
+      canvas.style.opacity = "0";
+      setTimeout(() => {
+        canvas.style.display = "none";
+      }, 600);
+      document.getElementById("progressText").textContent = "تم كشف المفاجأة بالكامل ✨";
+    }
+  </script>
+
+</body>
+</html>
